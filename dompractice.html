@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-family: Arial;
+            
+        }
+        .cost-input{
+            font-size: 15px;
+            padding: 10px;
+        }
+        .calculate-button{
+            background-color: green;
+            color: white;
+            border: none;
+            border-radius: 2px;
+            font-size: 10px;
+            cursor: pointer;
+            padding:6px 5px 3px 5px;
+        }
+        .error-msg{
+            color: red;
+            font-size: 10px;
+            margin-top: -10px;
+        }
+    </style>
+</head>
+<body>
+    <!--
+    <button>HI</button>
+    <button class="js-button">BYE</button>
+
+
+<br><br>
+      <button onclick="
+      document.querySelector('.js-choice').innerHTML='You chose:heads';
+      ">heads</button>
+        <button onclick="
+        document.querySelector('.js-choice').innerHTML='You chose: tails';
+        ">tails</button>
+        <p class="js-choice"></p>
+-->
+<p>Amazon Shipping Calculator</p>
+
+       
+        <input placeholder="Enter Your Name" class="js-name-input" onkeydown="
+        if(event.key=='Enter'){
+            displayMessage();
+        }">
+        <button onclick="
+        displayMessage();
+        ">Submit</button>
+        <p class="js-msg"></p>
+
+
+
+
+        
+<input class="js-cost-input" placeholder="Cost of order" onkeydown="
+handleCostKeydown(event);
+">
+<button onClick="
+calculateTotal();
+" class="calculate-button">Calculate</button>
+
+<p class="js-total-cost"></p>
+<p class="js-error-msg error-msg"></p>
+    
+
+
+
+
+<input placeholder="Type something" class="js-inputs" onkeyup="
+const inputelement=document.querySelector('.js-inputs');
+document.querySelector('.js-messag').innerHTML=inputelement.value;">
+<p class="js-messag"></p>
+
+
+
+
+
+
+
+    <script>
+        function displayMessage(){
+            const inputElement=document.querySelector('.js-name-input');
+        document.querySelector('.js-msg').innerHTML=`Your name is:${inputElement.value}`;
+
+        }
+        console.log(document.querySelector('button'));
+        document.querySelector('.js-button').innerHTML='BYE!';
+
+
+
+
+
+         function handleCostKeydown(event){
+if(event.key === 'ENTER'){
+    calculateTotal();
+}
+        }
+        function  calculateTotal(){
+            const inputElement=document.querySelector('.js-cost-input');
+        
+            let cost=Number(inputElement.value);
+            document.querySelector('.js-total-cost').innerHTML='';
+            document.querySelector('.js-error-msg').innerHTML='';
+            if(cost<0){
+                document.querySelector('.js-error-msg').innerHTML='Error: cost cannot be less than $0';
+                return;
+            }
+            if(cost<40){
+                cost+=10;
+            }
+            
+            document.querySelector('.js-total-cost').innerHTML=`$${cost}`;
+        }
+
+      
+    </script>
+</body>
+</html>
